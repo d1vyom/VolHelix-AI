@@ -1,5 +1,11 @@
 # VolHelix AI 🧬
 
+**[Explore Reference Atlas](atlas/README.md)** — open the standalone historical
+data viewer from disk. Compare eight currencies, inspect individual observations
+and import your own CSV locally. The demo needs no credentials or running services.
+
+[![Reference Atlas showing the October 2026 ECB dataset](atlas/preview.png)](atlas/README.md)
+
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688.svg)](https://fastapi.tiangolo.com)
 [![Next.js 16.4.3](https://img.shields.io/badge/Next.js-16.4.3-black.svg)](https://nextjs.org/)
