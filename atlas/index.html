@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Reference Atlas · VolHelix</title>
+<link rel="stylesheet" href="atlas.css">
+<script defer src="series.js"></script>
+<script defer src="snapshot.js"></script>
+<script defer src="atlas.js"></script>
+</head>
+<body>
+<header><nav><strong><svg width="31" height="30" viewBox="0 0 31 30" aria-hidden="true"><path d="M2 6l8 18L21 3M13 4l8 20L30 6" fill="none" stroke="#ffb436" stroke-width="3"/></svg>VolHelix</strong><span>Reference Atlas</span><button id="import">Import CSV</button><input type="file" hidden id="file" accept=".csv,text/csv"></nav></header>
+<main>
+<noscript>Enable JavaScript to explore the historical observations.</noscript>
+<div role="alert" id="error"></div>
+<div class="top"><div><p class="eyebrow" id="source"></p><h1>Currency paths</h1><p id="period"></p></div>
+<div class="ranges" aria-label="Observation window" role="group"><button data-n="5">Last 5</button><button data-n="10">Last 10</button><button data-n="0">All dates</button></div></div>
+<div class="workspace">
+<section class="plot">
+<div class="row"><h2>Relative change</h2><span>First date = 100</span></div>
+<div id="legend"></div>
+<svg id="chart" role="img" aria-label="Indexed reference rates. Exact values are in the observations table."></svg>
+<label class="row" for="date"><span>Inspect a date</span><output id="day"></output></label>
+<input type="range" min="0" id="date" value="0">
+<div id="reading" aria-live="polite"></div>
+</section>
+<section class="list">
+<div class="row"><h2>Currencies</h2><span id="count"></span></div>
+<input type="search" placeholder="Find code or currency" aria-label="Find code or currency" id="search">
+<div id="choices"></div><p id="hint" role="status">Select up to three for comparison.</p>
+</section></div>
+<section class="observations">
+<div class="row"><h2>Observations</h2><button id="export">Export CSV ↓</button></div>
+<p>Units per euro · selected currencies and dates</p>
+<div class="scroll" tabindex="0" aria-label="Scrollable rate table"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+</section>
+<details open><summary>Data and calculations</summary>
+<p id="credit">European Central Bank · <a href="https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml">Reference rate feed</a> · October 2026 snapshot. Only published observations are included.</p>
+<p>Each line starts at 100. Divide the rate on a date by its first visible rate and multiply by 100. The percentage beside each code measures the change from the first to the last visible observation. Spacing follows observation order.</p>
+<p>Import a plain CSV under 1 MB with a header such as <code>date,USD,INR</code> and 2–5,000 rows. Use YYYY-MM-DD dates and one positive decimal per currency. Files stay in this tab.</p>
+<button id="reset">Restore ECB snapshot</button>
+</details>
+</main>
+</body></html>
